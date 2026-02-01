@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .container {
+        padding-left: 100px;
+        padding-right: 100px;
+      }
+      .links {
+        display: flex;
+        gap: 15px;
+        justify-content: end;
+        margin-left: 1100px;
+        background-color: white;
+        height: 80px;
+        align-items: center;
+        position: fixed;
+      }
+      a {
+        text-decoration: none;
+        color: black;
+      }
+      .topchik {
+        display: flex;
+        position: fixed;
+        background-color: white;
+        margin-top: -90px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        background-color: white;
+        height: 80px;
+      }
+      .top2 {
+        display: flex;
+        gap: 25px;
+        align-items: center;
+      }
+      .prof {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+      }
+      .photos {
+        display: grid;
+        grid-template-columns: repeat(3, 500px);
+        gap: 10px;
+        margin-top: 100px;
+      }
+      .cards2 {
+        display: flex;
+        margin-top: 60px;
+        gap: 10px;
+      }
+      .card img:hover {
+        transform: scale(1.1);
+      }
+      .card2 {
+        width: 324px;
+      }
+      .card2 img:hover {
+        transform: scale(1.1);
+      }
+      .card3 {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        margin-left: 10px;
+      }
+      .card3 img:hover {
+        transform: scale(1.1);
+      }
+      .card3 strong {
+        border-left: 6px solid rgb(1, 151, 1);
+        border-bottom: 1px solid rgb(169, 169, 169);
+        padding-left: 14px;
+        padding-bottom: 10px;
+        font-size: 20px;
+      }
+      .indicator {
+        display: flex;
+        flex-direction: column;
+      }
+      .indi {
+        display: flex;
+        justify-content: space-between;
+        font-size: 20px;
+      }
+      .stat:hover {
+        transform: scale(1.1);
+      }
+      .statistic {
+        display: flex;
+        gap: 16px;
+      }
+      .card4:hover {
+        transform: scale(1.1);
+      }
+      .stat {
+        border: 1px solid rgb(184, 184, 184);
+        padding-bottom: 45px;
+      }
+      .stat p,
+      h3 {
+        padding-left: 8px;
+      }
+      .visit {
+        margin-top: 40px;
+        background-image: url(suret.webp);
+        background-repeat: no-repeat;
+        background-position: center;
+        height: 300px;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      }
+      .visit button {
+        width: 150px;
+        padding: 8px;
+        background-color: green;
+        border: none;
+        cursor: pointer;
+      }
+      .visit button:hover {
+        border: 2px solid green;
+        background-color: transparent;
+        color: white;
+      }
+      .visit p {
+        font-family: sans-serif;
+      }
+      .new-system {
+        display: flex;
+        gap: 10px;
+        margin-top: 40px;
+      }
+      .system {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .system h1 {
+        font-size: 48px;
+      }
+      .system p {
+        font-size: 20px;
+      }
+      .wellbeing {
+        display: flex;
+        flex-direction: column;
+      }
+      .wellbeing p {
+        color: green;
+        font-family: sans-serif;
+        font-weight: 600;
+      }
+      .ekinwi {
+        display: flex;
+        gap: 20px;
+        flex: 1;
+        margin-top: 50px;
+      }
+      .reports {
+        display: flex;
+        flex-direction: column;
+        margin-top: 30px;
+      }
+      .more {
+        display: flex;
+        justify-content: space-between;
+      }
+      .cards3 {
+        display: flex;
+        gap: 20px;
+      }
+      .card4 {
+        border: 0.5px solid rgb(197, 197, 197);
+        padding-bottom: 40px;
+      }
+      .card4 p,
+      strong {
+        padding-left: 10px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+      .grid-card {
+        border: 1px solid black;
+        border-radius: 6px;
+        display: grid;
+        padding: 10px;
+        gap: 6px;
+        padding-bottom: 60px;
+      }
+      .grid-card2 {
+        display: grid;
+        grid-column: 1/5;
+        border: 1px solid black;
+        border-radius: 6px;
+        padding-left: 10px;
+        padding-top: 4px;
+        padding-bottom: 10px;
+      }
+      .analytic {
+        margin-top: 60px;
+        display: flex;
+        gap: 10px;
+      }
+      .last {
+        display: flex;
+        margin-top: 30px;
+        gap: 160px;
+        padding-bottom: 70px;
+      }
+      .gallup {
+        display: flex;
+        flex-direction: column;
+      }
+      .media {
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid black;
+        padding-right: 120px;
+      }
+      .about {
+        display: flex;
+        flex-direction: column;
+      }
+      .subscribe {
+        display: flex;
+        flex-direction: column;
+      }
+      .email {
+        display: flex;
+        gap: 6px;
+        width: 100%;
+        height: 40px;
+      }
+      .hamburger {
+        display: none;
+        font-size: 26px;
+        cursor: pointer;
+      }
+      nav {
+        display: flex;
+      }
+      nav.active {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background-color: white;
+        padding-left: 10px;
+      }
+      .menu {
+        display: flex;
+        gap: 25px;
+      }
+      .hamb {
+        display: none;
+      }
+
+      @media screen and (max-width: 768px) {
+        .container {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+
+        .hamb {
+          display: block;
+        }
+        .links {
+          position: static;
+          margin-left: 0;
+          justify-content: center;
+          height: auto;
+          padding: 10px;
+          flex-wrap: wrap;
+        }
+
+        .top {
+          width: 100%;
+          padding: 0 20px;
+        }
+
+        .menu {
+          display: none;
+          position: absolute;
+          top: 80px;
+          left: 0;
+          width: 100%;
+          background-color: white;
+          flex-direction: column;
+          padding: 20px;
+          gap: 15px;
+          border-top: 1px solid #ddd;
+        }
+
+        .menu a {
+          font-size: 16px;
+        }
+
+        .hamburger {
+          display: block;
+        }
+
+        .prof a {
+          display: none;
+        }
+
+        .prof img {
+          width: 22px;
+        }
+
+        .photos {
+          grid-template-columns: 1fr;
+        }
+
+        .cards2 {
+          flex-direction: column;
+        }
+
+        .statistic {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .last {
+          flex-direction: column;
+          gap: 40px;
+        }
+
+        .media {
+          border-right: none;
+          padding-right: 0;
+        }
+        .cards3 {
+          display: flex;
+          flex-direction: column;
+        }
+        .analytic {
+          display: flex;
+          flex-direction: column;
+        }
+        .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        .last {
+          display: flex;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="topchik">
+        <div class="links">
+          <a href="#">ABOUT US |</a>
+          <a href="#">CAREERS |</a>
+          <a href="#">CONTACT US |</a>
+          <a href="#">SUBSCRIBE</a>
+        </div>
+        <hr style="width: 100%" />
+        <div class="top">
+          <div class="top2">
+            <div class="hamburger">
+              <img class="hamb" src="menu (2).png" alt="" width="30px" />
+            </div>
+            <img src="image-Photoroom.png" alt="" width="140px" />
+            <nav class="menu">
+              <a href="" class="work">Workplace Advisory</a>
+              <a href="" class="clif">CliftonStrength</a>
+              <a href="" class="research">Research & Polling</a>
+              <a href="" class="course">Courses & Events</a>
+              <a href="" class="news">News & Insights</a>
+            </nav>
+          </div>
+
+          <div class="prof">
+            <a href="">Shop</a>
+            <a href="">Sign In</a>
+            <img src="search (1).png" alt="" width="20px" />
+          </div>
+        </div>
+      </div>
+      <div class="photos">
+        <div class="card">
+          <img src="image.png" width="480px" />
+          <p>WORKPLACE</p>
+          <h2>U.S. Employee Engagement Declines From 2020 Peak</h2>
+          <p>
+            Employee engagement has fallen from its 2020 peak, with sharp drops
+            among younger workers as role clarity, feeling cared about and
+            development erode.
+          </p>
+        </div>
+        <div class="card">
+          <img src="second.webp" width="480px" />
+          <p>WORKPLACE</p>
+          <h2>Frequent Use of AI in the Workplace Continued to Rise in Q4</h2>
+          <p>
+            Frequent use of AI in the workplace has continued to rise, while
+            overall use has remained level. Use varies widely by industry, role
+            type and job level.
+          </p>
+        </div>
+        <div class="card">
+          <img src="third.webp" width="480px" />
+          <p>WORKPLACE</p>
+          <h2>Span of Control: What's the Optimal Team Size for Managers?</h2>
+          <p>
+            The ideal span of control isn't universal. Gallup research shows
+            that a manager's talent and how they spend their time affect
+            performance when managing larger teams.
+          </p>
+        </div>
+      </div>
+      <div class="cards2">
+        <div class="card2">
+          <img src="fourth.webp" width="320px" />
+          <p>WORLD</p>
+          <h2>U.S. Leadership Approval Drops Among NATO Allies</h2>
+          <p>
+            U.S. leadership approval within NATO countries fell sharply in 2025,
+            dropping 14 percentage points to 21%.
+          </p>
+        </div>
+        <div class="card2">
+          <img src="fifth.webp" width="320px" />
+          <p>WORKPLACE</p>
+          <h2>When Good Frontline Workers Make Bad Supervisors</h2>
+          <p>
+            Promoting top frontline performers into supervisors can backfire.
+            Gallup data show why promoting based on supervisory talent and
+            offering managerial training matters.
+          </p>
+        </div>
+        <div class="card2">
+          <img src="sixth.webp" width="320px" />
+          <p>POLITICS</p>
+          <h2>New High of 45% in U.S. Identify as Political Independents</h2>
+          <p>
+            A new high of 45% of U.S. adults identified as political
+            independents in 2025.
+          </p>
+        </div>
+        <div class="card3">
+          <h2>Trending Insights</h2>
+          <strong>Volunteerism Has Recovered From Pandemic Low</strong>
+          <strong>Perceived Threat From Big Business Growing</strong>
+          <strong>How Russia's and Ukraine's Neighbors See Them</strong>
+          <strong>EU Earns Steady, High Approval Across the Bloc</strong>
+          <strong>Nurses Continue to Lead in Honesty and Ethics Ratings</strong>
+        </div>
+      </div>
+      <div class="indicator">
+        <h1>Global Indicators</h1>
+        <div class="indi">
+          <p>
+            Measuring progress on what matters most to workplaces and societies
+            at large.
+          </p>
+          <img src="strelka.png" alt="" width="130px" />
+        </div>
+        <div class="statistic">
+          <div class="stat">
+            <img src="bir.webp" width="230px" />
+            <p>INDICATOR</p>
+            <h3>Employee Engagement</h3>
+          </div>
+          <div class="stat">
+            <img src="eki.webp" width="230px" />
+            <p>INDICATOR</p>
+            <h3>Employee Engagement</h3>
+          </div>
+          <div class="stat">
+            <img src="uw.webp" width="230px" />
+            <p>INDICATOR</p>
+            <h3>Employee Engagement</h3>
+          </div>
+          <div class="stat">
+            <img src="tort.webp" width="230px" />
+            <p>INDICATOR</p>
+            <h3>Employee Engagement</h3>
+          </div>
+          <div class="stat">
+            <img src="bes.webp" width="230px" />
+            <p>INDICATOR</p>
+            <h3>Employee Engagement</h3>
+          </div>
+          <div class="stat">
+            <img src="alty.webp" width="230px" />
+            <p>INDICATOR</p>
+            <h3>Employee Engagement</h3>
+          </div>
+        </div>
+      </div>
+      <div class="visit">
+        <p>FEATURED RESEARCH</p>
+        <h1>West Health-Gallup Center on Healthcare</h1>
+        <p>
+          The West Health-Gallup Center on Healthcare in America delivers
+          rigorous research and data-driven insights to elevate public voices
+          and drive meaningful conversations about the nation's healthcare
+          system.
+        </p>
+        <button>VISIT THE CENTER</button>
+      </div>
+      <div class="new-system">
+        <div class="system">
+          <h1>
+            New State Rankings Expose<br />Cracks in America’s Healthcare System
+          </h1>
+          <p>
+            A first-of-its-kind West Health-Gallup study shows that America’s
+            healthcare system is not working for everyone, offering a
+            state-by-state look at how people experience cost, quality and
+            access to care across all 50 states and the District of Columbia.
+          </p>
+        </div>
+        <div class="ekinwi">
+          <img src="aha.webp" width="340px" height="160px" />
+          <div class="wellbeing">
+            <p>WELLBEING</p>
+            <strong
+              >How Do Americans Experience Healthcare in Their State?</strong
+            >
+          </div>
+        </div>
+      </div>
+      <div class="reports">
+        <div class="more">
+          <h2 style="font-size: 40px">More reports</h2>
+          <img src="strelka.png" width="160px" height="60px" />
+        </div>
+        <div class="cards3">
+          <div class="card4">
+            <img src="card4.webp" width="300px" />
+            <p>REPORT</p>
+            <strong>State of the Global Workplace Report </strong>
+          </div>
+          <div class="card4">
+            <img src="card5.webp" width="300px" />
+            <p>REPORT</p>
+            <strong>State of the World's Emotional Health</strong>
+          </div>
+          <div class="card4">
+            <img src="card6.webp" width="300px" />
+            <p>REPORT</p>
+            <strong>World Happiness Report</strong>
+          </div>
+          <div class="card4">
+            <img src="card7.webp" width="350px" />
+            <p>REPORT</p>
+            <strong>Global Leadership Report: What Followers Want</strong>
+          </div>
+        </div>
+      </div>
+      <div class="analytic">
+        <div class="sozder" style="flex: 1">
+          <strong style="color: green; font-family: sans-serif">ABOUT</strong>
+          <h1 style="font-size: 42px">
+            Analytics & Advice That Empower Leaders
+          </h1>
+          <p style="font-size: 20px; font-family: sans-serif; line-height: 1.5">
+            We provide data no one else has, to help you make decisions no one
+            else can. And we go beyond research to help your organization
+            maximize human potential.
+          </p>
+          <a href="" style="color: green; font-size: 20px; cursor: pointer"
+            >Learn More About Us</a
+          >
+        </div>
+        <div class="grid">
+          <div class="grid-card">
+            <strong>OUR EXPERIENCE</strong>
+            <h2 style="font-size: 30px">90+ years</h2>
+            <p>of public opinion survey research expertise.</p>
+            <a
+              href=""
+              style="color: black; text-decoration: none; font-size: 20px"
+              >See our latest insights
+            </a>
+          </div>
+          <div class="grid-card">
+            <strong>OUR SCALE</strong>
+            <h2 style="font-size: 30px">98%+</h2>
+            <p>Learn about our global research</p>
+            <a
+              href=""
+              style="color: black; text-decoration: none; font-size: 20px"
+              >See our latest insights
+            </a>
+          </div>
+          <div class="grid-card">
+            <strong>OUR CLIENTS</strong>
+            <h2 style="font-size: 30px">4,000+</h2>
+            <p>Explore the Gallup Access platform</p>
+            <a
+              href=""
+              style="color: black; text-decoration: none; font-size: 20px"
+              >See our latest insights
+            </a>
+          </div>
+          <div class="grid-card">
+            <strong>OUR IMPACT</strong>
+            <h2 style="font-size: 30px">36M+</h2>
+            <p>Learn about the CliftonStrengths assessment</p>
+            <a
+              href=""
+              style="color: black; text-decoration: none; font-size: 20px"
+              >See our latest insights
+            </a>
+          </div>
+          <div class="grid-card2">
+            <h2 style="font-size: 40px">Connect With Us</h2>
+            <p>
+              Learn how we can help you solve your most important challenges
+            </p>
+            <div
+              class="contact"
+              style="display: flex; justify-content: space-between"
+            >
+              <a
+                href=""
+                style="color: black; text-decoration: none; font-size: 20px"
+                >Contact Us
+              </a>
+              <img
+                src="Screenshot 2026-02-01 171745.png"
+                alt=""
+                width="160px"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr
+        style="height: 5px; margin-top: 40px; background-color: rgb(1, 163, 1)"
+      />
+      <div class="last">
+        <div class="gallup">
+          <h1>GALLUP</h1>
+          <img src="Screenshot 2026-02-01 171745.png" alt="" width="200px" />
+        </div>
+        <div class="about">
+          <p>About Us</p>
+          <p>Careers</p>
+          <p>Locations</p>
+          <p>News</p>
+          <p>Store</p>
+        </div>
+        <div class="media">
+          <p>Media Center</p>
+          <p>Gallup Speakers</p>
+          <p>Customer Support</p>
+          <button style="padding: 6px; background-color: green; border: none">
+            CONTACT US
+          </button>
+        </div>
+        <div class="subscribe">
+          <p>Subscribe to Our Latest Insights</p>
+          <div class="email">
+            <input
+              class="emailJaz"
+              type="text"
+              placeholder="Your Email Address"
+            />
+            <button
+              class="signUp"
+              style="background-color: green; border: none; padding: 4px"
+            >
+              Sign Up
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const nav = document.querySelector("nav");
+      const hamb = document.querySelector(".hamb");
+      const news = document.querySelector(".news");
+      const course = document.querySelector(".course");
+      const clif = document.querySelector(".clif");
+      const research = document.querySelector(".research");
+      const work = document.querySelector(".work");
+      const signUp = document.querySelector(".signUp");
+      const email = document.querySelector(".emailJaz");
+
+      hamb.addEventListener("click", function () {
+        nav.classList.toggle("active");
+      });
+      signUp.addEventListener("click", function () {
+        if (!email.value.includes("@")) {
+          alert("Please,enter your email!");
+        } else {
+          alert("You registered succesfully!");
+        }
+      });
+    </script>
+  </body>
+</html>
